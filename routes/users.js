@@ -1,13 +1,15 @@
-import express from 'express';
+import { Router } from 'express';
+import { db } from '../db/connection.js';
 
-const router = express.Router();
+const router = Router();
 
-router.get('/', (req, res) => {
-  res.send('Users list');
-});
-
-router.get('/:id', (req, res) => {
-  res.send(`User ${req.params.id}`);
+router.get('/', async (req, res, next) => {
+  try {
+    const rows = await db('users').count({ count: '*' });
+    res.json({ users: Number(rows[0].count) });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;
