@@ -18,8 +18,11 @@ const io = new Server(server, {
 require('./socket/socketHandler')(io);
 
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  res.send('Welcome to Undead World API');
 });
+
+// Mount the other routes
+app.use('/users', require('./routes/users'));
 
 server.listen(port, () => {
   console.log(`Listening at http://localhost:${port}`);
