@@ -1,12 +1,16 @@
-const express = require('express');
+import express from 'express';
+import cors from 'cors';
+import http from 'http';
+import { Server } from 'socket.io';
+import socketHandler from './socket/socketHandler.js';
+import usersRouter from './routes/users.js';
+
 const app = express();
-const http = require('http');
 const server = http.createServer(app);
-const { Server } = require('socket.io');
-const port = 3000;
-const cors = require('cors');
+const port = process.env.PORT || 3000;
 
 app.use(cors());
+app.use('/users', usersRouter);
 
 const io = new Server(server, {
   cors: {
@@ -15,14 +19,11 @@ const io = new Server(server, {
   },
 });
 
-require('./socket/socketHandler')(io);
+socketHandler(io);
 
 app.get('/', (req, res) => {
   res.send('Welcome to Undead World API');
 });
-
-// Mount the other routes
-app.use('/users', require('./routes/users'));
 
 server.listen(port, () => {
   console.log(`Listening at http://localhost:${port}`);

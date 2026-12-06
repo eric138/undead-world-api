@@ -1,18 +1,16 @@
-module.exports = (io) => {
-  // Handle socket connection
+import chatHandler from './chatHandler.js';
+
+export default (io) => {
   io.on('connection', (socket) => {
     console.log(`User connected: ${socket.id}`);
 
-    // General event handlers
     socket.on('create-something', (data) => {
       console.log(`Create event received from ${socket.id}:`, data);
       socket.emit('foo', data);
     });
 
-    //Specific event handlers
-    require('./chatHandler')(socket, io);
+    chatHandler(socket, io);
 
-    // Handle disconnection
     socket.on('disconnect', () => {
       console.log(`User disconnected: ${socket.id}`);
     });
