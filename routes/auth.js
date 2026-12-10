@@ -40,6 +40,15 @@ router.post('/register', registerLimiter, async (req, res, next) => {
         error: 'character_name must be 3-24 characters: letters, digits, _ or -',
       });
     }
+    // `__` prefix is reserved for infrastructure. The __uw_ test namespace is
+    // allowed ONLY under jest (NODE_ENV=test); any other env fails closed.
+    const RESERVED_RE = /^__/;
+    if (
+      RESERVED_RE.test(character_name) &&
+      !(process.env.NODE_ENV === 'test' && character_name.startsWith('__uw_'))
+    ) {
+      return res.status(400).json({ error: 'Names starting with __ are reserved' });
+    }
     if (typeof email !== 'string' || !EMAIL_RE.test(email)) {
       return res.status(400).json({ error: 'A valid email is required' });
     }

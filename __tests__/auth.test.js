@@ -6,19 +6,21 @@ import app from '../app.js';
 // Unique suffix per run → repeat runs never collide with leftover rows
 // (and CI/dev environments stay independent).
 const suf = Date.now().toString(36);
-const NAME = `tester_${suf}`;
+const NAME = `__uw_tester_${suf}`;
 const EMAIL = `tester_${suf}@example.com`;
 const PASS = 'correct horse battery';
 
 // Token captured in test 1, reused by the /users/me tests below.
 let token;
 
+beforeAll(async () => {
+  await knex('users').where('character_name', 'like', '__uw_%').del();
+}, 20000);   // ← third arg = hook timeout in ms
+
 afterAll(async () => {
-  // Cleanup: delete only the row(s) WE created — never truncate.
-  await knex('users').where({ character_name: NAME }).del();
-  // Close the DB pool so jest's event loop empties and the process exits.
+  await knex('users').where('character_name', 'like', '__uw_%').del();
   await knex.destroy();
-});
+}, 20000);
 
 describe('POST /auth/register', () => {
   test('creates a user and returns a token (201)', async () => {
@@ -37,7 +39,7 @@ describe('POST /auth/register', () => {
   test('rejects a short password (400)', async () => {
     const res = await request(app)
       .post('/auth/register')
-      .send({ character_name: `weak_${suf}`, email: `w${suf}@example.com`, password: 'short' });
+      .send({ character_name: `__uw_weak_${suf}`, email: `w${suf}@example.com`, password: 'short' });
 
     expect(res.status).toBe(400);
   });
@@ -45,9 +47,16 @@ describe('POST /auth/register', () => {
   test('rejects a duplicate email (409)', async () => {
     const res = await request(app)
       .post('/auth/register')
-      .send({ character_name: `dup_${suf}`, email: EMAIL, password: PASS });
+      .send({ character_name: `__uw_dup_${suf}`, email: EMAIL, password: PASS });
 
     expect(res.status).toBe(409);
+  });
+
+  test('rejects reserved __ names even under test env (400)', async () => {
+    const res = await request(app)
+      .post('/auth/register')
+      .send({ character_name: `__evil_${suf}`, email: `e${suf}@example.com`, password: PASS });
+    expect(res.status).toBe(400);
   });
 });
 
