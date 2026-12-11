@@ -10,7 +10,7 @@ router.get('/messages', requireAuth, async (req, res) => {
   try {
     const rows = await db('global_chat_messages as g')
       .join('users as u', 'u.id', 'g.user_id')
-      .select('g.id', 'g.user_id', { characterName: 'u.character_name' }, 'g.body', 'g.flagged', 'g.created_at')
+      .select('g.id', 'g.user_id', { characterName: 'u.character_name' }, { userId: 'g.user_id' }, 'g.body', 'g.flagged', 'g.created_at')
       .orderBy('g.created_at', 'desc')
       .orderBy('g.id', 'desc')
       .limit(limit);
