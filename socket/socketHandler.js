@@ -1,18 +1,15 @@
+// Socket entry: auth gate first, then feature handlers.
+
+import socketAuth from './socketAuth.js';
 import chatHandler from './chatHandler.js';
+import { unregister } from './registry.js';
 
-export default (io) => {
+const socketHandler = (io) => {
+  socketAuth(io);
+  chatHandler(io);
   io.on('connection', (socket) => {
-    console.log(`User connected: ${socket.id}`);
-
-    socket.on('create-something', (data) => {
-      console.log(`Create event received from ${socket.id}:`, data);
-      socket.emit('foo', data);
-    });
-
-    chatHandler(socket, io);
-
-    socket.on('disconnect', () => {
-      console.log(`User disconnected: ${socket.id}`);
-    });
+    socket.on('disconnect', () => unregister(socket));
   });
 };
+
+export default socketHandler;
