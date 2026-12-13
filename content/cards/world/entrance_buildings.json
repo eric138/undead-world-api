@@ -1,0 +1,20 @@
+[
+  {
+    "name": "old_zamora_house",
+    "description": "The Zamora place still stands, windows dark, porch sagging. Whatever the family left behind is still in there — and whatever got them might be too.",
+    "list_type": "world",
+    "event": "entrance",
+    "rarity": {
+      "wilds": "very rare",
+      "rural": "common",
+      "suburban": "common",
+      "urban": "uncommon"
+    },
+    "zones": [],
+    "button_label": "Enter The Old Zamora House",
+    "interior": {
+      "type": "building",
+      "style": "house"
+    }
+  }
+]
