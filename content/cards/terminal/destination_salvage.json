@@ -1,0 +1,54 @@
+[
+  {
+    "name": "schitts_away_van",
+    "description": "A Schitt's Away Plumbing company van sits halfway in a ditch and it's pretty smashed up. There is blood everywhere with hand prints smeared around. Is that from the wreck or the undead?",
+    "list_type": "terminal",
+    "rarity": {
+      "wilds": "very rare",
+      "rural": "rare",
+      "suburban": "uncommon",
+      "urban": "common"
+    },
+    "zones": [],
+    "button_label": "Collect Bonus Salvage",
+    "action": "salvage_trip",
+    "grant": {
+      "items": [
+        {
+          "item": "Plastic Piece",
+          "qty": {
+            "min": 1,
+            "max": 5
+          }
+        },
+        {
+          "item": "Mechanical Part",
+          "qty": {
+            "min": 1,
+            "max": 3
+          }
+        }
+      ],
+      "caps": {
+        "min": 15,
+        "max": 40
+      },
+      "bonus": [
+        {
+          "type": "Plastic Piece",
+          "qty": {
+            "min": 5,
+            "max": 25
+          }
+        },
+        {
+          "type": "Mechanical Part",
+          "qty": {
+            "min": 5,
+            "max": 25
+          }
+        }
+      ]
+    }
+  }
+]

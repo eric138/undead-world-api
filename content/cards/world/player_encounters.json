@@ -1,0 +1,16 @@
+[
+  {
+    "name": "casual_against_tree",
+    "description": "You see a person leaning against a tree, they look to be trying to stay cool in the heat of the day. As you approach they take notice of you too.",
+    "list_type": "world",
+    "event": "player_encounter",
+    "rarity": {
+      "wilds": "rare",
+      "rural": "uncommon",
+      "suburban": "common",
+      "urban": "uncommon"
+    },
+    "zones": [],
+    "button_label": "Interact"
+  }
+]

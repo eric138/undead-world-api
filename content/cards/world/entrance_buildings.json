@@ -16,5 +16,41 @@
       "type": "building",
       "style": "house"
     }
+  },
+  {
+    "name": "rundown_laundromat",
+    "description": "You come across a small, rundown laundromat with its front windows shattered. The busines name, 'Stain Slayers', is displayed in bold, frosted lettering across the glass door, with a bloody handprint smeared down the pane beneath it. You can't help but chuckle at the irony. Several machines are still intact, and a few dryers appear to have stopped mid-cycle. An overturned laundry basket sits near the back, piled with what looks like freshly washed clothing. The building is eerily quiet, with no movement save for a flickering light coming from a back room. Do you investigate?",
+    "list_type": "world",
+    "event": "entrance",
+    "rarity": {
+      "wilds": "",
+      "rural": "very rare",
+      "suburban": "uncommon",
+      "urban": "common"
+    },
+    "zones": [],
+    "button_label": "Investigate Stain Slayers",
+    "interior": {
+      "type": "building",
+      "style": "small business"
+    }
+  },
+  {
+    "name": "curl_up_and_dye",
+    "description": "You spot a small hair salon that looks oddly unscathed amidst the destruction. The neon sign above the entrance still reads Curl Up and Dye Salon. You stare at it for a moment before letting out a long sigh. The only visible damage is a crack running down the glass of the front door. Cabinets line the walls, and a collection of salon capes hangs near a back door. The door appears to be unlocked.",
+    "list_type": "world",
+    "event": "entrance",
+    "rarity": {
+      "wilds": "",
+      "rural": "very rare",
+      "suburban": "common",
+      "urban": "common"
+    },
+    "zones": [],
+    "button_label": "Enter Curl Up And Dye",
+    "interior": {
+      "type": "building",
+      "style": "small business"
+    }
   }
 ]

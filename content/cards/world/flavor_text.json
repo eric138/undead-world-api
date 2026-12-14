@@ -1,0 +1,15 @@
+[
+  {
+    "name": "abandoned_campsite_newspaper",
+    "description": "You come across a small campsite, well what used to be a campsite. There is a collapsed 2 person sized blue tent that is splattered with blood. Near the tent you see the remnants of a campfire. It's been kicked apart in a hurry, probably to stop it from attracting undead. You see a log near by with a soggy newspaper laying over it. Another company claiming to have the miracle cure, dated 1 week after the first outbreaks.",
+    "list_type": "world",
+    "event": "flavor",
+    "rarity": {
+      "wilds": "common",
+      "rural": "common",
+      "suburban": "uncommon",
+      "urban": "very rare"
+    },
+    "zones": []
+  }
+]
