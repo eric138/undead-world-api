@@ -35,14 +35,14 @@
       },
       "bonus": [
         {
-          "type": "Plastic Piece",
+          "item": "Plastic Piece",
           "qty": {
             "min": 5,
             "max": 25
           }
         },
         {
-          "type": "Mechanical Part",
+          "item": "Mechanical Part",
           "qty": {
             "min": 5,
             "max": 25
