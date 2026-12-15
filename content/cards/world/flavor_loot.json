@@ -1,7 +1,7 @@
 [
   {
     "name": "cloth_on_branch",
-    "description": "In the distance you see something red swaying. As you get closer you realize its someones shirt that got caught on a branch.It's completely shredded but you could salvage a few scraps from it.",
+    "description": "In the distance you see something red swaying. As you get closer you realize its someone's shirt that got caught on a branch.It's completely shredded but you could salvage a few scraps from it.",
     "list_type": "world",
     "event": "flavor",
     "rarity": {
