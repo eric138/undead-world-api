@@ -1,0 +1,39 @@
+[
+  {
+    "name": "clown_near_slide",
+    "description": "The sun is setting and you see a partially shadowed figure gently swaying in a small park. The figure is standing next to a slide and appears to have a balloon tied to their wrist. You get closer and notice that it's a clown standing near the slide. You try to get a little closer and a loud crack comes from under your foot. You look down to see a broken branch. Looking up your heart begins to pound. The clown turns to look at you, that's when you notice his makeup smeared around his mouth which is caked in blood.",
+    "event": "combat",
+    "rarity": {
+      "wilds": "very rare",
+      "rural": "rare",
+      "suburban": "common",
+      "urban": "common"
+    },
+    "zones": [],
+    "family": "undead",
+    "armored": false,
+    "drops": [
+      {
+        "item": "Bonk Bonk",
+        "qty": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      {
+        "item": "Water",
+        "qty": {
+          "min": 1,
+          "max": 3
+        }
+      },
+      {
+        "item": "Fabric Scraps",
+        "qty": {
+          "min": 1,
+          "max": 3
+        }
+      }
+    ]
+  }
+]
